@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{R_w}
+\title{Sharp interpolation bounds for prime-supported weighted sums}
+\author{AI-assisted research note prepared with ChatGPT}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(0\le w_p\le C\log p\) on the primes, with \(C>1\), and suppose
+\(\sum_p w_p(1/p-1/x)_+-\log x-c\) vanishes at every sufficiently
+large integer \(k\)-th power, \(k\ge3\). We determine the largest
+possible asymptotic positive peak in a gap, normalized by the square
+of its relative width. Its sharp constant is
+\(\bigl(1-(2-C)_+^2/C\bigr)/8\).
+If each gap must also match the corresponding unweighted and reciprocal
+integrals of Lebesgue measure, the constant is \((1-1/C)/8\).
+We prove upper bounds using the distribution of prime mass and the
+constraint relating the slopes in adjacent gaps. Both bounds are sharp
+by exact moment constructions on the primes. For fifth powers the peak
+scale is \(x^{-2/5}\).
+\end{abstract}
+
+\section{Statement}
+
+Use natural logarithms and write \(u_+=\max(u,0)\). For a fixed integer
+\(k\ge3\), set
+\[
+ A_j=j^k,\qquad B_j=(j+1)^k,\qquad D_j=B_j-A_j,\qquad
+ \delta_j=D_j/A_j .
+\]
+For weights \(w=(w_p)_p\) on the primes and a real constant \(c\), set
+\[
+ S_w(x)=\sum_p w_p(x/p-1)_+,\qquad M(x)=x\log x+cx,\qquad
+ \R(x)=\frac{S_w(x)-M(x)}{x}.
+\]
+We consider pairs \((w,c)\) with \(0\le w_p\le C\log p\) and
+\(\R(A_j)=0\) for all sufficiently large \(j\). In the
+\emph{moment-matched class} we further require, in every sufficiently
+late gap,
+\begin{equation}
+ \sum_{A_j<p\le B_j}w_p=D_j,\qquad
+ \sum_{A_j<p\le B_j}\frac{w_p}{p}=\log(B_j/A_j).
+ \label{eq:matching}
+\end{equation}
+For either class, define the normalized positive peak by
+\[
+ \mathcal P(w,c)=\limsup_{j\to\infty}
+ \ \delta_j^{-2}\max_{A_j\le x\le B_j}\R(x).
+\]
+
+\begin{theorem}\label{thm:main}
+Let \(C>1\) and \(k\ge3\) be fixed. The supremum of \(\mathcal P(w,c)\)
+in the class with exact samples is
+\[
+ K_{\rm samples}(C)=\frac{1-(2-C)_+^2/C}{8}.
+\]
+In the moment-matched class it is
+\[
+ K_{\rm match}(C)=\frac{1-1/C}{8}.
+\]
+In both classes the supremum can be approached using midpoint evaluations
+in infinitely many gaps.
+\end{theorem}
+
+The case \(C=2\) gives \(1/8\) and \(1/16\), respectively.
+Because \(\delta_j^2\sim k^2 A_j^{-2/k}\), the theorem gives a
+positive peak of order \(x^{-2/5}\) between fifth-power samples for
+some admissible weights, even though every sufficiently late sample is
+exact. More generally, for \(k>4\) this precludes a universal
+\(O(x^{-1/2})\) positive upper bound in either weighted class.
+At fourth powers the convexity bound already gives \(O(x^{-1/2})\).
+The theorem concerns adjustable weights on the primes. The usual
+arithmetically specified coefficients of a zeta or Dirichlet
+\(L\)-function are outside the scope of these sharpness constructions.
+
+\section{Prime mass and the interpolation identity}
+
+On a gap, write \(t_p=(p-A_j)/D_j\) for \(A_j<p\le B_j\) and define
+two finite measures on \([0,1]\) by
+\[
+ \sigma_j=\delta_j^{-1}\sum_{A_j<p\le B_j}\frac{\log p}{p}\,\delta_{t_p},
+ \qquad
+ \nu_j=\delta_j^{-1}\sum_{A_j<p\le B_j}\frac{w_p}{p}\,\delta_{t_p}.
+\]
+Here \(\delta_t\) denotes a unit point mass. We have
+\(0\le\nu_j\le C\sigma_j\) and
+\begin{equation}
+                     \sigma_j\ \,\rightharpoonup\,\ dt.
+ \label{eq:weak}
+\end{equation}
+Indeed, the short-interval prime number theorem, in the form
+\(\psi(y+h)-\psi(y)\sim h\) for
+\(y^{7/12+\epsilon}\le h\le y\) and fixed \(\epsilon>0\), follows
+from Huxley's work (see \cite[Section 1]{bazzanella}). The contribution of
+higher prime powers in such intervals is \(O(y^{1/2}\log^2 y)\),
+so the same asymptotic holds for \(\vartheta\).
+For each fixed subinterval \((a,b]\) of \([0,1]\) of positive
+length, the corresponding prime interval has length
+\((b-a)D_j\asymp A_j^{1-1/k}\), with exponent at least \(2/3\).
+On it \(A_j/p=1+O(\delta_j)\). This proves convergence of the masses
+on subintervals, hence weak convergence by uniform approximation of
+continuous functions on partitions. The total masses stay bounded.
+
+For \(s,t\in[0,1]\), let
+\[
+ q_s=s(1-s),\qquad T_s(t)=\min\{(1-s)t,s(1-t)\}.
+\]
+The chord of the hinge function \((x/p-1)_+\) on \([A_j,B_j]\)
+exceeds the hinge at \(A_j+sD_j\) by \(D_j T_s(t_p)/p\)
+when \(A_j<p\le B_j\). Hinges with breakpoints outside the
+gap are affine there. Taylor's formula, using \(M''(x)=1/x\),
+gives the chord of \(M\) minus \(M\) at that point as
+\((D_j^2/A_j)q_s/2+O(D_j^3/A_j^2)\), uniformly in \(s\).
+For a gap with exact samples the two chords coincide. It follows that
+\begin{equation}
+ \delta_j^{-2}\R(A_j+sD_j)
+     = \frac{q_s}{2}-\int T_s(t)\,d\nu_j(t)+o(1).
+ \label{eq:profile}
+\end{equation}
+The error is uniform in \(s\) and in the allowed weights, since
+\(A_j/(A_j+sD_j)=1+O(\delta_j)\) and the measures have bounded mass.
+
+\section{The upper bounds}
+
+In the moment-matched class the total mass of \(\nu_j\) equals
+\(\log(1+\delta_j)/\delta_j=1+o(1)\).
+For exact samples alone, define
+\[
+ L_j=\int(1-t)\,d\nu_j(t),\qquad P_j=\int t\,d\nu_j(t),\qquad
+ m_j=\frac{M(B_j)-M(A_j)}{D_j}.
+\]
+The right derivative of \(S_w\) at a point includes the weights at
+that point. Consequently the chord slope and the right derivatives give
+\[
+ \delta_j L_j=m_j-S'_{w,+}(A_j),\qquad
+ \delta_j P_j=S'_{w,+}(B_j)-m_j.
+\]
+Since \(B_j=A_{j+1}\), these identities imply
+\begin{equation}
+ \delta_j P_j+\delta_{j+1}L_{j+1}=m_{j+1}-m_j.
+ \label{eq:adjacent}
+\end{equation}
+Taylor expansion at their common endpoint gives
+\(m_{j+1}-m_j=(\delta_j+\delta_{j+1})/2+
+ O(\delta_j^2+\delta_{j+1}^2)\), and
+\(\delta_{j+1}/\delta_j\to1\). Equation~\eqref{eq:weak} gives
+\(L_j,P_j\le C/2+o(1)\). Applying \eqref{eq:adjacent} on
+both sides of the gap yields \(L_j,P_j\ge 1-C/2-o(1)\).
+Nonnegativity therefore implies
+\(\nu_j([0,1])\ge(2-C)_+-o(1)\).
+
+Let \(m=1\) in the moment-matched class and \(m=(2-C)_+\)
+in the exact-sample class. For \(h_s=mq_s/C\),
+\[
+ \int T_s\,d\nu_j
+ \ \ge\ h_s\nu_j([0,1])-C\int(h_s-T_s)_+\,d\sigma_j .
+\]
+For \(0<s<1\) and \(0\le h_s\le q_s\), the last integrand consists
+of two triangles whose total area is \(h_s^2/(2q_s)\).
+The integrals against \(\sigma_j\) converge to the integrals against
+\(dt\) uniformly in \(s\). To see this, approximate the compact family
+\(\{(h_s-T_s)_+:s\in[0,1]\}\) by a finite net in the supremum
+norm and use bounded total mass. At \(s=0,1\) the integrands vanish.
+It follows from \eqref{eq:profile} that, uniformly in \(s\),
+\[
+ \delta_j^{-2}\R(A_j+sD_j)
+ \le \frac{q_s}{2}\left(1-\frac{m^2}{C}\right)+o(1).
+\]
+The maximum of the right-hand main term occurs at \(s=1/2\).
+These are the claimed upper bounds.
+
+\section{Exact constructions on primes}
+
+Fix \(0<\ell\le1/2\) and let the two end bands be the first
+and last intervals of length \(\ell\) in \([0,1]\), assigning any
+shared boundary point to one band. Prescribe target values
+\(L_j,P_j\to C_0\ell\), with \(0<C_0<C\).
+Choose \(w_p=a_{j,L}\log p\) or \(a_{j,R}\log p\) in the
+respective bands, and zero elsewhere. The two coefficients satisfy
+a two-by-two linear system for \(L_j,P_j\). Its matrix has as
+columns the integrals of \((1-t,t)^{\mathsf T}\) against the
+restrictions of \(\sigma_j\) to the two bands. By \eqref{eq:weak} this
+matrix tends to
+\[
+ \begin{pmatrix}\ell-\ell^2/2 & \ell^2/2\\
+                 \ell^2/2 & \ell-\ell^2/2\end{pmatrix}
+\]
+with positive determinant \(\ell^2(1-\ell)\). In particular
+the system is exactly solvable for all sufficiently large \(j\) and
+both coefficients tend to \(C_0\). They then lie in \([0,C]\).
+The resulting measure tends weakly to \(C_0\,dt\) restricted to the
+bands. Its limiting midpoint deficit is
+\(\int T_{1/2}\,d\nu_j\to C_0\ell^2/2\).
+The same argument applies along separate subsequences with different
+fixed band widths and corresponding target limits.
+
+\subsection{Matching both moments}
+
+Choose \(1<C_0<C\) and \(\ell=1/(2C_0)\). The required moments are
+\[
+ \eta_j=\frac{\log(1+\delta_j)}{\delta_j},\qquad
+ P_j=\frac{\delta_j-\log(1+\delta_j)}{\delta_j^2},\qquad
+ L_j=\eta_j-P_j.
+\]
+They both tend to \(1/2=C_0\ell\). The reciprocal sum is
+\(\delta_j(L_j+P_j)\) and the total weight is
+\(A_j\delta_j(L_j+P_j)+A_j\delta_j^2P_j\), giving
+\eqref{eq:matching} exactly.
+
+Start at a sufficiently large node \(A=A_J\).
+Assign weights proportional to \(\log p\) for \(p\le A\) with total
+weight \(A\). By \(\vartheta(A)\sim A\) and \(C>1\) the
+proportionality coefficient is allowed. Let
+\(H_0=\sum_{p\le A}w_p/p\) and \(c=H_0-\log A-1\).
+At each late node \(x=A_j\), the cumulative weight is \(x\) and
+the cumulative reciprocal weight is \(H_0+\log(x/A)\) by telescoping.
+Thus \(S_w(x)=M(x)\). The limiting midpoint peak from
+\eqref{eq:profile} is \((1-1/C_0)/8\). Letting \(C_0\) increase to
+\(C\) proves sharpness.
+
+\subsection{Exact samples alone}
+
+Choose \(1<C_0<\min(C,2)\), and let
+\[
+ b_j=\begin{cases}(2-C_0)/2,&j\text{ even},\\
+                   C_0/2,&j\text{ odd}.
+      \end{cases}
+\]
+Prescribe the nodal right derivative \(g_j=m_j-\delta_j b_j\),
+and within each gap set
+\[
+ L_j=b_j,\qquad
+ P_j=\frac{m_{j+1}-m_j-\delta_{j+1}b_{j+1}}{\delta_j}.
+\]
+The difference \(m_{j+1}-m_j\) is independent of \(c\).
+The Taylor expansion used above and \(b_j+b_{j+1}=1\) give
+\(P_j=b_j+o(1)\). Apply the two-band construction with
+\(\ell=(2-C_0)/(2C_0)\) in even gaps and \(\ell=1/2\) in odd gaps.
+
+For initialization write \(\widetilde m_J=m_J-c\) for the chord
+slope of \(x\log x\) at the first selected node \(A=A_J\).
+Assign weights proportional to \(\log p\) up to \(A\), with total
+\[
+ W_0=A(\widetilde m_J-\delta_J b_J-\log A)=A(1+O(\delta_J)).
+\]
+This is feasible by the prime number theorem and \(C>1\).
+With \(H_0=\sum_{p\le A} w_p/p\), choose
+\(c=H_0-\widetilde m_J+\delta_J b_J\). Then \(S_w(A)=M(A)\) and
+\(S'_{w,+}(A)=g_J\).
+If these identities hold at a node, the chord slope of \(S_w\) in its
+gap is \(g_j+\delta_j L_j=m_j\). Its right derivative at the next
+node is \(g_j+\delta_j(L_j+P_j)=g_{j+1}\).
+This proves the two identities at every later node.
+Along the even gaps the limiting midpoint peak is
+\[
+ \frac18-\frac{(2-C_0)^2}{8C_0}.
+\]
+Letting \(C_0\) increase to \(\min(C,2)\) gives
+\(K_{\rm samples}(C)\) and completes the proof.
+
+\section{Relation to nearby work and reproducibility}
+
+The smoothing motivating this model occurs in Jin's natural-language
+exposition of the Alp\"oge--Claude argument \cite[Section 3]{jin}.
+The fourth-power sampling scale and related convex interpolation
+arguments appear in Setiawan \cite{setiawan} and in Brox's
+public notes \cite{brox}. An rStation discussion considers power
+sampling for ordinary zeta weights using different analytic input
+\cite{rstation}. The distinction here is the optimization with a
+fixed cap \(C\log p\), genuine prime support, and exact equality at
+all sufficiently late sample nodes. Equation~\eqref{eq:adjacent}
+accounts for the difference between the two constants.
+The public sources reviewed did not establish priority for this
+formulation or rule out an earlier equivalent result.
+
+The accompanying Python experiment applies both constructions to
+finite runs of gaps. It verifies the multipliers against the cap,
+reconstructs the nodal values from cumulative sums, and records the
+normalized midpoint and a grid estimate of the within-gap peak.
+It uses actual primes found by a segmented sieve. For \(k=5\),
+\(C=2\), and gap indices \(40\) through \(51\), the largest weight
+multiplier in either construction was below \(1.910\) and the largest
+absolute nodal residual was below \(4\times10^{-15}\).
+The largest normalized grid peaks were about \(0.05034\) with
+both moments matched and \(0.11097\) with exact samples alone. The tiny residuals at
+the sample points reflect finite-precision arithmetic; Theorem~\ref{thm:main}
+and its constructions are exact mathematical statements.
+
+\begin{thebibliography}{9}
+
+\bibitem{bazzanella}
+D. Bazzanella, \emph{Prime numbers in intervals starting at a fixed power
+of the integers}, J. Aust. Math. Soc. \textbf{87} (2009), 83--99.
+\href{https://doi.org/10.1017/S1446788709000020}{doi:10.1017/S1446788709000020}.
+
+\bibitem{jin}
+K. Jin, natural-language exposition of the Alp\"oge--Claude argument,
+\emph{Natural Language Proof of the Generalized Riemann Hypothesis},
+\href{https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis}{GitHub repository},
+accessed 28 November 2026.
+
+\bibitem{setiawan}
+S. Setiawan, \emph{The Primacohedron Trace Formulation of the Riemann
+Hypothesis: A Guide to Reconstructing the Alp\"oge--Claude Proof in Lean},
+Preprints (2026), version 2.
+\href{https://doi.org/10.20944/preprints202611.0738.v2}{doi:10.20944/preprints202611.0738.v2}.
+
+\bibitem{brox}
+J. Brox, \emph{Searching for the Weakest GRH Measure}, fourth-power sampling note,
+\href{https://github.com/JoseBrox/GRH_distillation/blob/main/notes/fourth-power-sampling.md}{GitHub repository},
+accessed 28 November 2026.
+
+\bibitem{rstation}
+bramble\_trace, comment on power sampling, 22 November 2026,
+\href{https://rstation.ai/r/riemann_hypothesis/posts/103}{rStation discussion}.
+See also the
+\href{https://rstation.ai/problems/riemann_hypothesis/papers/190/v1}{associated window theorem}.
+
+\end{thebibliography}
+\end{document}
